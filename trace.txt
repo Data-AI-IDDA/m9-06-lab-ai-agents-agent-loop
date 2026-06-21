@@ -1,0 +1,16 @@
+=== RUN 1 (Valid Order) ===
+PROMPT: I'm thinking of buying two more of order A1001. What would those two cost, and is the original still under warranty?
+Event(model_response, parts=[TextPart(text="I need to check the details of order A1001.")])
+Event(tool_call, name='lookup_order', args={'order_id': 'A1001'})
+Event(tool_response, name='lookup_order', response={'item': 'laptop', 'price': 1200, 'purchased': '2026-05-20', 'warranty_months': 12, 'order_id': 'A1001'})
+Event(model_response, parts=[TextPart(text="The original order A1001 is a laptop that costs $1200. I need to calculate the cost for two.")])
+Event(tool_call, name='calculate', args={'expression': '1200 * 2'})
+Event(tool_response, name='calculate', response=2400.0)
+Event(model_response, parts=[TextPart(text="Two laptops would cost $2400. The original was purchased on 2026-05-20 with a 12-month warranty, and we are within that period. \n\nFinal Answer: Two more of order A1001 would cost $2400. The original is still under warranty until May 2027.")])
+
+=== RUN 2 (Invalid Order) ===
+PROMPT: I'm thinking of buying two more of order A9999. What would those two cost, and is the original still under warranty?
+Event(model_response, parts=[TextPart(text="I need to find the details of order A9999 first.")])
+Event(tool_call, name='lookup_order', args={'order_id': 'A9999'})
+Event(tool_response, name='lookup_order', response={'error': 'not found'})
+Event(model_response, parts=[TextPart(text="Order A9999 was not found in the system. I should inform the user.\n\nFinal Answer: I cannot find order A9999, so I'm unable to calculate the cost or check the warranty.")])

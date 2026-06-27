@@ -60,3 +60,135 @@ Commit your agent code and a captured run (trace + final answer) for the multi-s
 - The multi-step goal is solved by the agent's **own** tool choices, not a script you wrote
 - The submitted run shows the agent's tool calls / reasoning, not just the answer
 - No API key is committed
+
+---
+
+## Implementation
+
+### What was implemented
+
+A single file `agent.py` that:
+
+- Defines `lookup_order(order_id)` — reads `orders.json` relative to the script, returns structured order data or a clear error dict.
+- Defines `calculate(expression)` — safe AST-based evaluator; rejects function calls, attribute access, comprehensions, and dangerous constructs; handles division by zero.
+- Creates one Google ADK `Agent` with both tools and clear instructions.
+- Runs the agent asynchronously via `Runner` + `InMemorySessionService`.
+- Prints a labelled trace: `[USER GOAL]`, `[TOOL CALL]`, `[TOOL RESULT]`, `[AGENT MESSAGE]`, `[FINAL ANSWER]`.
+- Tees main run output to `transcript.txt`; stretch run output to `transcript_stretch.txt` — so the required trace is never overwritten.
+
+### File descriptions
+
+| File | Purpose |
+|---|---|
+| `agent.py` | Complete agent implementation |
+| `orders.json` | Order data (provided, not modified) |
+| `requirements.txt` | `google-adk` dependency |
+| `transcript.txt` | Main agent run trace (generated on live run) |
+| `transcript_stretch.txt` | Optional stretch run trace (generated with `--stretch`) |
+| `.gitignore` | Excludes secrets, venvs, and caches |
+| `README.md` | This file |
+
+### Architecture
+
+```
+User goal (string)
+  → ADK Runner  (manages the session and event loop)
+    → Agent (Gemini model + instructions + tools)
+      → model decides: call lookup_order("A1001")
+        → tool result returned to session
+      → model decides: call calculate("1200 * 2")
+        → tool result returned to session
+      → model reasons about warranty expiry
+      → Final Answer emitted
+```
+
+### Workflow vs Agent
+
+A **workflow** is a fixed sequence of Python calls scripted by the programmer.  
+An **agent** receives a goal, instructions, and tools — then independently runs the  
+**reason → act → observe** loop: it decides which tools to call, inspects results,  
+and stops when it has a complete answer.
+
+---
+
+### Environment setup
+
+#### Windows Command Prompt
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+set GOOGLE_API_KEY=YOUR_KEY
+python agent.py
+```
+
+#### PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:GOOGLE_API_KEY="YOUR_KEY"
+python agent.py
+```
+
+#### Linux / macOS
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export GOOGLE_API_KEY=YOUR_KEY
+python agent.py
+```
+
+---
+
+### Offline verification (no API key needed)
+
+```cmd
+python agent.py --offline-test
+```
+
+Tests all tool edge cases (12 checks). No network or API key required.
+
+### Optional stretch run
+
+```cmd
+python agent.py --stretch
+```
+
+The agent looks up A9999, gets a "not found" error from the tool, and honestly reports it cannot find the order.
+
+### Use a different Gemini model
+
+Default model: `gemini-3.5-flash`
+
+**Windows CMD:**
+```cmd
+set GEMINI_MODEL=gemini-3.5-flash
+python agent.py
+```
+
+**PowerShell:**
+```powershell
+$env:GEMINI_MODEL="gemini-3.5-flash"
+python agent.py
+```
+
+---
+
+### Remove the API key from the current terminal session
+
+**Windows Command Prompt:**
+```cmd
+set GOOGLE_API_KEY=
+```
+
+**PowerShell:**
+```powershell
+Remove-Item Env:GOOGLE_API_KEY
+```
+
+These commands remove the variable from the **current terminal session only**. They do not affect other windows or permanent environment settings.

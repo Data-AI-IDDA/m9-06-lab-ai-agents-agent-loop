@@ -1,0 +1,47 @@
+
+============================================================
+  MAIN RUN — multi-step goal for A1001
+============================================================
+
+[USER GOAL]
+I'm thinking of buying two more of order A1001. What would those two cost, and is the original still under warranty?
+
+
+[TOOL CALL]  lookup_order
+  arguments: {
+  "order_id": "A1001"
+}
+
+[TOOL RESULT]  lookup_order
+  response: {
+  "order_id": "A1001",
+  "item": "laptop",
+  "price": 1200,
+  "purchased": "2026-05-20",
+  "warranty_months": 12
+}
+
+[TOOL CALL]  calculate
+  arguments: {
+  "expression": "1200 * 2"
+}
+
+[TOOL RESULT]  calculate
+  response: {
+  "result": 2400
+}
+
+[FINAL ANSWER]
+Based on your order **A1001**:
+
+* **Item Name:** Laptop
+* **Unit Price:** $1,200
+* **Cost for Two More:** $2,400 (computed as $1,200 * 2)
+
+**Warranty Status of Original Item:**
+* **Purchase Date:** May 20, 2026 (2026-05-20)
+* **Warranty Expiry Date:** May 20, 2027 (2027-05-20)
+* **Current Status:** As of today (June 28, 2026), your laptop is still **under warranty** (active until May 20, 2027).
+
+============================================================
+

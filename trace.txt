@@ -1,0 +1,184 @@
+PART 1 --- MULTI-STEP GOAL:
+
+=== MULTI-STEP GOAL ===
+User: I'm thinking of buying two more of order A1001. What would those two cost, and is the original still under warranty?
+
+--- Agent Trace ---
+C:\Users\tforr\anaconda3\envs\ironhack_env\Lib\site-packages\google\adk\tools\function_tool.py:95: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.
+  build_function_declaration(
+model_version='gemini-2.5-flash' content=Content(
+  parts=[
+    Part(
+      function_call=FunctionCall(
+        args={
+          'order_id': 'A1001'
+        },
+        id='adk-4b0b3a82-91bb-4dd9-8ba3-4210ca5140fb',
+        name='lookup_order'
+      ),
+      thought_signature=b'\n\xb3\x05\x01\x0c9\xd6\xc7E\r\x84\x804\xeazDw%\xf6z9\x9c\xee\xa4t\xa6\x8b\t\xea\x1f@\xf1C\xeb\xe6\xbb\x10\xc0\xc6\xe5\x10\x07<\xcc\x84\x04\x15\xb8\xfb\xe6\xdf~\xef@\xd4i\x0bD\x82\xf3\x987\x15rq\xb5\x1f\xe7\xa7$6\xea\x86\x08\xa4L\x82\x9b\xe0a\x88b\xae\xd2{\xb0X\x14\xa2\xe5\x11\xf3Y\x9d\xfd\xd4\x85...'
+    ),
+  ],
+  role='model'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=<FinishReason.STOP: 'STOP'> error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=21,
+  prompt_token_count=531,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=531
+    ),
+  ],
+  thoughts_token_count=169,
+  total_token_count=721
+) live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-1d3d48c4-2722-4428-9ab3-f92c3558406c' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=set() branch=None isolation_scope=None id='7ae47ad4-04b5-4bd5-a057-15e17442be91' timestamp=1782679143.4314961
+model_version=None content=Content(
+  parts=[
+    Part(
+      function_response=FunctionResponse(
+        id='adk-4b0b3a82-91bb-4dd9-8ba3-4210ca5140fb',
+        name='lookup_order',
+        response={
+          'result': '{"item": "laptop", "price": 1200, "purchased": "2026-05-20", "warranty_months": 12}'
+        }
+      )
+    ),
+  ],
+  role='user'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=None error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=None live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-1d3d48c4-2722-4428-9ab3-f92c3558406c' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=None branch=None isolation_scope=None id='9f32e6dd-036d-4a80-802d-eb0b9fe38580' timestamp=1782679146.0234852
+model_version='gemini-2.5-flash' content=Content(
+  parts=[
+    Part(
+      function_call=FunctionCall(
+        args={
+          'expression': '1200 * 2'
+        },
+        id='adk-344752fb-02eb-42a8-ad9c-833a2426f49e',
+        name='calculate'
+      ),
+      thought_signature=b'\n\x91\x05\x01\x0c9\xd6\xc7\xdd\x96\x80\x93\xa2\xb4\x1b\x0eNo\xd0\x08\x02}\x93\xae\x92\x06\xd5\x8f\x97u\x8e\x19\x01;\x9f\xdc\xa6\xd6\xb5h\x0e\x96\x1f\xd8\x94!s\xcb\x1f\x191\xfe\\\x0cC)\x03H\xfe>\xc4\x99:\xd0<\xb9x\xf4\xba?\xe2\x1d\xec\xe9&\x99\xfa\xf63\xed5\xfa\x1d\x0br*3\xb30\xde\xe9;\x00\xa1\xd2Z{...'
+    ),
+  ],
+  role='model'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=<FinishReason.STOP: 'STOP'> error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=19,
+  prompt_token_count=606,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=606
+    ),
+  ],
+  thoughts_token_count=231,
+  total_token_count=856
+) live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-1d3d48c4-2722-4428-9ab3-f92c3558406c' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=set() branch=None isolation_scope=None id='d79da92c-6663-46d6-9a33-260864cfea3e' timestamp=1782679146.0324805
+model_version=None content=Content(
+  parts=[
+    Part(
+      function_response=FunctionResponse(
+        id='adk-344752fb-02eb-42a8-ad9c-833a2426f49e',
+        name='calculate',
+        response={
+          'result': '2400'
+        }
+      )
+    ),
+  ],
+  role='user'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=None error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=None live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-1d3d48c4-2722-4428-9ab3-f92c3558406c' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=None branch=None isolation_scope=None id='8df9f684-a86d-438a-93ff-27a5504fe8f4' timestamp=1782679148.4788458
+model_version='gemini-2.5-flash' content=Content(
+  parts=[
+    Part(
+      text='Two more of order A1001 would cost $2400. The original item is still under warranty, as it was purchased on May 20, 2026, with a 12-month warranty, making the warranty valid until May 20, 2027.',
+      thought_signature=b'\n\xdb\x03\x01\x0c9\xd6\xc7G\xfa\x05E\xda\xde\x0fn\xffJ\x93*\x0b9\xb6\x8a*L\x0b\xdc\xf5\x93\x0f\xd6\xf9\xb64\xb7\xcd$I\x1a\xe2\x0f\xb6?m\xce\n\xe5\xa2\x15\xe7U5xc_\x13?}B\x895\xa3/"\x1cX\x935\x14Z\xef\xb9\x8f+d\xe4\xc2ax\x9eO\xe5\xeb\x89\r\xe6\xae\x12\xef\x1f\xa8\x1f}\xe0\x8f\xed...'
+    ),
+  ],
+  role='model'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=<FinishReason.STOP: 'STOP'> error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=66,
+  prompt_token_count=641,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=641
+    ),
+  ],
+  thoughts_token_count=132,
+  total_token_count=839
+) live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-1d3d48c4-2722-4428-9ab3-f92c3558406c' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=None branch=None isolation_scope=None id='3eefc857-90f4-42b8-90f7-42c2c22c5ff0' timestamp=1782679148.4859514
+
+--- Final Output ---
+Two more of order A1001 would cost $2400. The original item is still under warranty, as it was purchased on May 20, 2026, with a 12-month warranty, making the warranty valid until May 20, 2027.
+
+
+PART 2 --- OPTIONAL STRETCH (NOT FOUND):
+
+=== MULTI-STEP GOAL ===
+User: Can you give me the details and warranty status for order A9999?
+
+--- Agent Trace ---
+C:\Users\tforr\anaconda3\envs\ironhack_env\Lib\site-packages\google\adk\tools\function_tool.py:95: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.
+  build_function_declaration(
+model_version='gemini-2.5-flash' content=Content(
+  parts=[
+    Part(
+      function_call=FunctionCall(
+        args={
+          'order_id': 'A9999'
+        },
+        id='adk-9806c94f-ffd8-464a-8a54-f76849ea55f9',
+        name='lookup_order'
+      ),
+      thought_signature=b'\n\xff\x01\x01\x0c9\xd6\xc7\xa4\xbc\x8b*\x95\xfb\xb4\xea7\xc9\xe1=qE0\xe9\x88,\xfafb\x96P\x1b\x1e\xefv-.N\x03F\x0f\x00\xfe;!\xaa?r\\\xfa\x0ck\xa1tibWb\xa3\x8b#.\xfd\x14\xeb\x93\x85\xf8<\x0f\x0c2\xcd\x87\xc6\x95\x1b&\x18\x15\x84\xbd\xa5\xbc[LVp\x131\x80i\x07\xb9i\x15"...'
+    ),
+  ],
+  role='model'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=<FinishReason.STOP: 'STOP'> error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=21,
+  prompt_token_count=518,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=518
+    ),
+  ],
+  thoughts_token_count=51,
+  total_token_count=590
+) live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-28587b69-e541-4b7f-a3e1-35511f1fe1f9' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=set() branch=None isolation_scope=None id='62e8d6a0-f810-447e-87a5-2a67360c70bf' timestamp=1782679282.770276
+model_version=None content=Content(
+  parts=[
+    Part(
+      function_response=FunctionResponse(
+        id='adk-9806c94f-ffd8-464a-8a54-f76849ea55f9',
+        name='lookup_order',
+        response={
+          'result': 'Order A9999 not found.'
+        }
+      )
+    ),
+  ],
+  role='user'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=None error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=None live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-28587b69-e541-4b7f-a3e1-35511f1fe1f9' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=None branch=None isolation_scope=None id='33e3bf3b-7e87-491e-8325-a43c60094a79' timestamp=1782679284.8115816
+model_version='gemini-2.5-flash' content=Content(
+  parts=[
+    Part(
+      text="I'm sorry, but I cannot find the details for order A9999. It seems that order ID does not exist.",
+      thought_signature=b'\n\x95\x01\x01\x0c9\xd6\xc7\xbc}\xda\xcd\t\xf42\x03v\xdf\xee\xa5\xff\xb4\xdd\xa0$\x84\xc6y\x8a\x9e\xb3r>Dz\x10\x01(\xef\r\x03r\xe4HB\xb1\xba\xfb**<\x89\xd9>j\xf7\xe9$\xf3\xf8\xcb\xf1\xf5\xb5\xdb\xa6\x03\xea\x9d\xb6S\xf2\xe1#\xd3\xf3\xe5\x0bL\xa06\xab\xe6\x81(\xc0v\xc7\xfb\xf2\xbf\xa50kg\xb9\x84...'
+    ),
+  ],
+  role='model'
+) grounding_metadata=None partial=None turn_complete=None turn_complete_reason=None finish_reason=<FinishReason.STOP: 'STOP'> error_code=None error_message=None interrupted=None custom_metadata=None usage_metadata=GenerateContentResponseUsageMetadata(
+  candidates_token_count=28,
+  prompt_token_count=562,
+  prompt_tokens_details=[
+    ModalityTokenCount(
+      modality=<MediaModality.TEXT: 'TEXT'>,
+      token_count=562
+    ),
+  ],
+  thoughts_token_count=31,
+  total_token_count=621
+) live_session_resumption_update=None live_session_id=None go_away=None input_transcription=None output_transcription=None avg_logprobs=None logprobs_result=None cache_metadata=None citation_metadata=None interaction_id=None invocation_id='e-28587b69-e541-4b7f-a3e1-35511f1fe1f9' author='orders_assistant' actions=EventActions(skip_summarization=None, state_delta={}, artifact_delta={}, transfer_to_agent=None, escalate=None, requested_auth_configs={}, requested_tool_confirmations={}, compaction=None, end_of_agent=None, agent_state=None, rewind_before_invocation_id=None, route=None, render_ui_widgets=None, set_model_response=None) output=None node_info=NodeInfo(path='orders_assistant@1', output_for=None, message_as_output=None) long_running_tool_ids=None branch=None isolation_scope=None id='0f8a1242-1166-4656-9ea0-24bc0fb7308d' timestamp=1782679284.8187048
+
+--- Final Output ---
+I'm sorry, but I cannot find the details for order A9999. It seems that order ID does not exist.

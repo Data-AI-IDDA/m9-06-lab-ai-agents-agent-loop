@@ -1,0 +1,17 @@
+# Secrets / environment
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ADK local state
+.adk/
+
+# Logs
+*.log

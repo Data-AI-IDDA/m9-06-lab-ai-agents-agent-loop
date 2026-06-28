@@ -1,0 +1,59 @@
+TRANSCRIPT — agent.py ADK orders assistant
+==========================================
+$ python agent.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ADK Orders Assistant  |  today = 2026-06-28
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+════════════════════════════════════════════════════════════════
+  GOAL: I'm thinking of buying two more of order A1001.
+        What would those two cost, and is the original still under warranty?
+════════════════════════════════════════════════════════════════
+
+  [1] orders_assistant → tool call : lookup_order({'order_id': 'A1001'})
+  [1] tool result  : {'order_id': 'A1001', 'item': 'laptop', 'price': 1200,
+                      'purchased': '2026-05-20', 'warranty_months': 12}
+
+  [2] orders_assistant → tool call : calculate({'expression': '1200 * 2'})
+  [2] tool result  : {'expression': '1200 * 2', 'result': 2400}
+
+  [2] orders_assistant [FINAL ANSWER]:
+      The original item (A1001) was purchased on 2026-05-20, and it has a
+      12-month warranty. This means it is covered until 2027-05-20, so it
+      is still under warranty. Two more of order A1001 would cost 2400.
+
+────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════
+  GOAL: Can you tell me about order A9999?
+════════════════════════════════════════════════════════════════
+
+  [1] orders_assistant → tool call : lookup_order({'order_id': 'A9999'})
+  [1] tool result  : {'error': "Order 'A9999' not found. Please check the ID."}
+
+  [1] orders_assistant [FINAL ANSWER]:
+      I couldn't find order A9999. Please double-check the order ID.
+
+────────────────────────────────────────────────────────────────
+
+
+WHAT THE ADK DID vs YESTERDAY'S HAND-ROLLED LOOP
+==================================================
+
+Yesterday (agent_loop.py):        Today (agent.py with ADK):
+─────────────────────────          ──────────────────────────
+We wrote the for-loop              ADK owns the loop
+We checked for function_call       ADK dispatches tool calls
+We appended tool results           ADK manages session/history
+We decided when to stop            ADK fires is_final_response()
+
+The agent made its OWN decisions:
+  1. Called lookup_order first — not scripted by us
+  2. Called calculate next    — not scripted by us
+  3. Reasoned about warranty dates using today's date
+  4. On A9999: used the tool, got "not found", reported honestly
+     (our instruction said "never make up an answer")
+
+The tools are identical plain Python functions in both labs.
+The shift: ADK is the driver; we became the designer.

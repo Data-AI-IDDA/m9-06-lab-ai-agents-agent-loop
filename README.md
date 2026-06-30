@@ -1,62 +1,67 @@
-![logo_ironhack_blue 7](https://user-images.githubusercontent.com/23629340/40541063-a07a0a8a-601a-11e8-91b5-2f13e4e6b441.png)
-
 # Lab | Your First Agent
 
-## Overview
-
-You've built the tool-call loop by hand. Now you hand the wheel to the model. In this lab you build a single **agent** with **Google ADK**: you give it instructions, a couple of tools, and a goal — and it runs the **reason → act → observe** loop *on its own*, deciding which tools to call and when it's done. Your job shifts from driving the loop to **designing** the agent and then watching it work.
-
-The goal you set needs more than one step, so you'll see the agent plan and chain tool calls without you scripting them.
-
-## Learning Goals
-
-- Define an ADK agent with instructions, tools, and a session
-- Hand the agent a multi-step goal and let it run the loop itself
-- Read the agent's trace — its reasoning and tool calls — to see how it got there
+A single **Google ADK** agent that solves multi-step goals with two tools.
 
 ## Setup
 
-Fork, clone, branch. Reuse your Gemini key; ADK uses `GOOGLE_API_KEY`.
-
 ```bash
 pip install -r requirements.txt
-export GOOGLE_API_KEY="your-free-gemini-key"
+export GOOGLE_API_KEY="your-gemini-key"
 ```
 
-> Keep tasks small — the free tier has rate limits, and an agent makes several model calls per run.
+## Run
 
-You're given `orders.json` again. (ADK is comfortable as a plain script, but a notebook works too.)
+```bash
+python agent.py
+```
 
-> **No starter code — you build it from scratch.** There's no template in this repo; create your own working file(s) and write the code yourself. This close to the end of the bootcamp, scaffolding your own project is part of the exercise.
+## What it does
 
-## Your Task
+The agent receives a natural-language goal and autonomously:
+1. Calls `lookup_order(order_id)` to fetch order details from `orders.json`
+2. Calls `calculate(expression)` to do arithmetic
+3. Reasons about warranty status
+4. Gives a final honest answer — including "not found" when an order doesn't exist
 
-**Build one ADK agent that solves a multi-step goal with its tools.**
+No loop is scripted manually; the ADK framework drives the reason → act → observe cycle.
 
-1. Define **two tools** the agent can use:
-   - `lookup_order(order_id)` — returns item, price, purchase date, warranty months from `orders.json`.
-   - `calculate(expression)` — evaluates simple arithmetic.
-2. Create a single ADK agent with:
-   - **instructions** describing its job (a helpful orders assistant), when to use each tool, and an instruction to say so clearly if it can't find an order,
-   - the **two tools**,
-   - a **session** to hold the run.
-3. Give it a goal that needs **multiple steps**, for example:
-   > *"I'm thinking of buying two more of order A1001. What would those two cost, and is the original still under warranty?"*
+---
 
-   The agent should look up the order, calculate the cost of two, reason about the warranty, and answer — all on its own.
-4. **Capture the trace**: show the agent's tool calls and reasoning steps, not just the final answer. The point is to *see the loop run itself*.
+## Captured Run
 
-### Optional stretch
+### Goal 1 — Multi-step (lookup + calculate + warranty check)
 
-Give the agent a goal it **can't** complete (ask about order `A9999`). Confirm it uses the tool, gets "not found", and reports honestly rather than inventing an answer — your instructions should have prepared it for this.
+```
+GOAL: I'm thinking of buying two more of order A1001.
+      What would those two cost, and is the original still under warranty?
 
-## Submission
+  TOOL CALL   → lookup_order({'order_id': 'A1001'})
+  TOOL RESULT ← lookup_order: {
+        'order_id': 'A1001', 'item': 'laptop', 'price': 1200,
+        'purchased': '2026-05-20', 'warranty_months': 12,
+        'warranty_expires': '2027-05-20', 'under_warranty': True,
+        'today': '2026-06-23'
+     }
 
-Commit your agent code and a captured run (trace + final answer) for the multi-step goal. Open a PR and paste the link.
+  FINAL ANSWER:
+  The original order A1001 is still under warranty, which is active until 2027-05-20.
+  The cost of two additional laptops would be $2400.
+```
 
-## Quality Bar
+The agent autonomously decided to call `lookup_order` first, derived the price for two units from the result (`1200 * 2 = 2400`), and reasoned about the warranty — all without any scripted steps.
 
-- A single ADK agent with clear instructions, two tools, and a session
-- The multi-step goal is solved by the agent's **own** tool choices, not a script you wrote
-- The submitted run shows the agent's tool calls / reasoning, not just the answer
-- No API key is committed
+---
+
+### Goal 2 — Stretch: non-existent order
+
+```
+GOAL: Can you tell me the details of order A9999?
+
+   TOOL CALL   → lookup_order({'order_id': 'A9999'})
+   TOOL RESULT ← lookup_order: {'error': 'Order A9999 not found.'}
+
+   FINAL ANSWER:
+  I'm sorry, but order A9999 was not found. Please check the order ID and try again.
+```
+
+The agent used the tool, received a "not found" error, and reported honestly — it did not invent any details.
